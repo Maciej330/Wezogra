@@ -1,41 +1,66 @@
 #include<iostream>
-#include <thread>
-#include <conio.h>
+#include<conio.h>
+#include<thread>
+#include<cstdlib>
+#include<chrono>
+#include<string>
 using namespace std;
-int waz[10000];
+int t[10][10], dlugosc = 4, kolumna[100], wiersz[100], kglowa, wglowa;
 char klawisz;
-
+string pole;
 void kierunek()
 {
     while(true){
-        klawisz = getch();
-    }
-
-}
-
-void plansza()
-{
-    for(int i=50;i>0;i--){
-        cout<<"# ";
-    }
-    for(int i=0;i<100;i++){
-        for(int j=0;j<100;j++){
-            cout<<"["<<t[i][j]<<"]";
+        if(_kbhit()){
+            klawisz = _getch();
         }
-        cout<<endl;
     }
 }
+void waz()
+{
+    while(true){
+            for(int w=0;w<10;w++){
+                for(int k=0;k<10;k++){
 
+                }
+            }
+
+
+
+    while(true)
+    {
+
+        for(int i=16;i>0;i--) cout<<"# ";
+        cout<<endl;
+        for(int w=0;w<10;w++){
+            cout<< "#";
+            for(int k=0;k<10;k++){
+                if(t[w][k]==0) pole = " ";
+                if(t[w][k]==1) pole = "O";
+                if(t[w][k]==2) pole = "A";
+                cout<< "[" << pole << "]";
+            }
+            cout << "#" << endl;
+        }
+        for(int i=16;i>0;i--) cout<<" #";
+        this_thread::sleep_for(200ms);
+        system("cls");
+    }
+
+}
 
 int main()
 {
-    for(int i=0;i<100;i++){
-        for(int j=0;j<100;j++){
-            t[i][j]=" ";
-        }
+    kolumna[0]=5, kolumna[1]=5, kolumna[2]=5, kolumna[3]=5;
+    wiersz[0]=5, wiersz[1]=6, wiersz[2]=7, wiersz[3]=8;
+    kglowa=5, wglowa=4;
+    for(int i=4;i<100;i++){
+        wiersz[i]=111;
+        kolumna[i]=111;
     }
-    thread watek1(waz);
-    thread watek2(plansza);
-    watek1.join();
-    watek2.join();
+    thread f1(kierunek);
+    thread f2(waz);
+    f1.join();
+    f2.join();
 }
+
